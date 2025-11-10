@@ -1,0 +1,1 @@
+fusion: {type: late, transformer_dim: 768, gnn_dim: 256, hidden: 256, out_classes: 3}

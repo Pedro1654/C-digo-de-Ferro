@@ -1,0 +1,5 @@
+seed: 42
+trainer: {epochs: 3, lr: 1e-3}
+fusion_cfg: "ml-engine/configs/fusion.yaml"
+encoder_cfg: "ml-engine/configs/models/encoder.codet5-base.yaml"
+graph_cfg: "ml-engine/configs/models/graph.gnn-gin.yaml"

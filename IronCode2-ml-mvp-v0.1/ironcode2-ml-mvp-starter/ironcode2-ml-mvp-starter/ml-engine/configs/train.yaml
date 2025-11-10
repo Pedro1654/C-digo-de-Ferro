@@ -1,0 +1,2 @@
+seed: 42
+trainer: {epochs: 5, batch_size: 8, lr: 3e-5}

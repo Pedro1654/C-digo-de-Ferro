@@ -1,0 +1,1 @@
+fusion: {type: late, encoder_weight: 0.6, gnn_weight: 0.4, threshold: 0.6}

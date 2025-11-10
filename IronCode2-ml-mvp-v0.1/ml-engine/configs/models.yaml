@@ -1,0 +1,27 @@
+encoder:
+  kind: "encoder/codet5"
+  model_id: "Salesforce/codet5-base"
+  lora: { enabled: false }
+  device: "cuda"
+  num_labels: 3
+  max_len: 1536
+
+graph:
+  kind: "graph/pyg"
+  arch: "gin"
+  ckpt: null
+  device: "cuda"
+
+generator:
+  kind: "generator/starcoder"
+  model_id: "bigcode/starcoder2-3b"
+  lora: { enabled: false }
+  load_4bit: true
+  max_new_tokens: 128
+  temperature: 0.2
+  device: "cuda"
+
+embed:
+  kind: "embed/jina"
+  model_id: "jinaai/jina-embeddings-v2-base-code"
+  device: "cuda"

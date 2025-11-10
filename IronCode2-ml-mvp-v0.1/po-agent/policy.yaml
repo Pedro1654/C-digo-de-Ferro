@@ -1,0 +1,16 @@
+autonomy:
+  default: needs_approval
+  overrides:
+    create_issue: auto
+    label_change: auto
+    assign_reviewer: auto
+    reprioritize: auto
+    block_merge: needs_approval
+    revert_branch: needs_approval
+severity:
+  P0: needs_approval
+  P1: needs_approval
+  P2: auto
+  P3: auto
+approvers:
+  - thiagogrigoleti

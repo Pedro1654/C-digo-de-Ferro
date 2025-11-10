@@ -1,0 +1,2 @@
+seed: 42
+trainer: {epochs: 5, batch_size: 1, lr: 3e-5, grad_accum_steps: 8, precision: bf16}

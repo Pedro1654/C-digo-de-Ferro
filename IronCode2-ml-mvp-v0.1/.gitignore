@@ -1,0 +1,12 @@
+# Artifacts / modelos / índices
+models/
+adapters/
+runs/
+indexes/
+*.pt
+*.bin
+*.safetensors
+# Python / venv
+.venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,8 @@
+github:
+  repo: "ThiagoGrigoleti/IronCode2"
+  token_env: "GH_TOKEN"
+project:
+  default_labels: ["area:ml","type:task","priority:P2"]
+thresholds:
+  stale_issue_days: 7
+  stale_pr_days: 2

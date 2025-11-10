@@ -1,0 +1,30 @@
+{
+  "_version": "1.0.0",
+  "_created": "2025-11-02",
+  "_description": "Label map for IronCode2 PHP vulnerability classification (stable ids).",
+  "_severity_defaults": {
+    "safe": "info",
+    "sql_injection": "critical",
+    "xss": "high",
+    "lfi_lfd": "medium",
+    "command_injection": "critical",
+    "rfi": "high",
+    "code_injection": "critical"
+  },
+  "_descriptions": {
+    "safe": "No vulnerability detected.",
+    "sql_injection": "Unsanitized input used to build SQL queries.",
+    "xss": "Injection of script into pages viewed by other users.",
+    "lfi_lfd": "Local file include/read via tainted paths.",
+    "command_injection": "Tainted input executed as OS command.",
+    "rfi": "Remote file include via external URL.",
+    "code_injection": "Tainted input executed as code (e.g., eval)."
+  },
+  "0": "safe",
+  "1": "sql_injection",
+  "2": "xss",
+  "3": "lfi_lfd",
+  "4": "command_injection",
+  "5": "rfi",
+  "6": "code_injection"
+}

@@ -1,0 +1,93 @@
+_version: "1.0.0"
+_created: "2025-11-02"
+_description: "IronCode2 minimal pipeline configuration for MVP"
+_kind: "pipeline"
+
+model:
+  encoder:
+    checkpoint: runs/encoder/best.pt
+    max_length: 512
+  
+  gnn:
+    checkpoint: runs/gnn/best.pt
+    node_feat_dim: 160
+    hidden_dim: 256
+    num_layers: 3
+    num_classes: 7
+    conv_type: graphsage
+    dropout: 0.2
+    global_pool: mean
+
+fusion:
+  type: weighted
+  weights:
+    encoder: 0.6
+    gnn: 0.4
+
+graph:
+  parser: tree_sitter_php
+  max_nodes: 5000
+  undirected: true
+  add_self_loops: true
+  truncation_strategy: dfs
+  normalize_features: true
+  vocab_file: ml-engine/src/ironcode2_ml/features/vocab_ast.json
+  node_features:
+    ast_type_emb_dim: 128
+    context_feats:
+      - depth
+      - num_children
+      - is_leaf
+      - is_branch
+      - line_start
+      - line_end
+      - token_len
+      - has_string_lit
+      - has_variable
+      - has_call
+      - is_in_function
+      - is_in_loop
+
+pipeline:
+  chunking:
+    strategy: hybrid
+    max_lines: 120
+    max_tokens: 512
+    overlap_lines: 10
+    overlap_tokens: 50
+  
+  postproc:
+    min_score: 0.0
+    deduplicate: true
+    merge_overlapping: true
+    filter_safe: false
+
+detector:
+  severity_thresholds:
+    critical: 0.90
+    high: 0.75
+    medium: 0.60
+    low: 0.40
+  score_to_severity: true
+
+device: auto
+
+batch_processor:
+  batch_size: 8
+  max_tokens: 512
+  prefetch: true
+  warmup: true
+  dynamic_batch_size: true
+  cache:
+    enabled: true
+    dir: runs/.cache
+
+labels:
+  map_file: ml-engine/src/ironcode2_ml/features/label_map.json
+  num_classes: 7
+  safe_name: safe
+
+validation:
+  check_checkpoints_exist: true
+  check_vocab_exists: true
+  strict: false

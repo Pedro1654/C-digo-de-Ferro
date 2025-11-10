@@ -1,0 +1,4 @@
+seed: 42
+trainer: {epochs: 5, lr: 1e-3}
+data: {graph_path: "data/graphs/", batch_size: 4}
+model_cfg: "ml-engine/configs/models/graph.gnn-gin.yaml"

@@ -1,0 +1,4 @@
+seed: 42
+trainer: {epochs: 3, lr: 2e-5, precision: bf16, grad_accum_steps: 8, micro_batch_size: 1}
+data: {max_seq_len: 1536, path: "data/dataset.jsonl"}
+model_cfg: "ml-engine/configs/models/encoder.codet5-base.yaml"
